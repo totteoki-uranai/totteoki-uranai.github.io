@@ -225,9 +225,10 @@
         <div><b>開運の進め方</b>：あなたに合った、無理なく続く開運の習慣</div>
       </div>
       <p id="toc-rec" style="margin-top:10px;"></p>
-      <a class="mbtn" id="btn-kantei">詳しい鑑定はこちら（準備中）</a>
+      <a class="mbtn live" id="btn-renai" target="_blank" rel="noopener">テーマ別鑑定 恋愛編（500円）はこちら</a>
+      <a class="mbtn live" id="btn-shigoto" target="_blank" rel="noopener">テーマ別鑑定 仕事・金運編（500円）はこちら</a>
       <a class="mbtn" id="btn-item">今月のおすすめ開運アイテム（準備中）</a>
-      <p class="note">鑑定メニューは3種類を準備中です：テーマ別鑑定 500円／総合鑑定 980円／鑑定書・完全版 1,980円</p>
+      <p class="note">総合鑑定 980円／鑑定書・完全版 1,980円は準備中です</p>
     </div>
 
     <div class="actions">
@@ -267,11 +268,12 @@
       <h2>二人の相性</h2>
       <div class="ai-score" id="ai-score"></div>
       <p id="ai-text"></p>
-      <p style="margin-top:10px; font-size:13px; color:#8a6d3b;">二人の関係をもっと深く読み解く「相性の詳しい解説」は、有料版で準備中です。</p>
+      <p style="margin-top:10px; font-size:13px; color:#8a6d3b;">二人の関係をもっと深く読み解きたい方へ：<a id="link-aisho" target="_blank" rel="noopener" style="color:#d94f70; font-weight:bold;">テーマ別鑑定 恋愛編（500円）はこちら</a></p>
     </div>
   </div>
 
   <footer>
+    <a id="link-free" target="_blank" rel="noopener" style="color:#fff; font-weight:bold;">とっておき占いの無料記事はこちら</a><br>
     とっておき占い<br>
     この占いはエンターテインメントとしてお楽しみください。
   </footer>
@@ -492,14 +494,18 @@ var mine = setupSelects("yy", "mm", "dd");
 var partner = setupSelects("py", "pm", "pd");
 var myLP = null, myKY = null;
 
-// ===== 販売リンク設定（商品ページができたら、ここにURLを入れるだけでボタンが有効になります） =====
+// ===== 販売リンク設定（URLを差し替えるだけでボタンが切り替わります） =====
 var SHOP = {
-  kantei: "",  // note有料鑑定のページ（本命）／予備はBOOTH
-  item: ""     // 開運アイテムのアフィリエイトリンク
+  renai: "https://note.com/totteoki_uranai/n/n398be008d7cb",    // テーマ別鑑定 恋愛編 500円
+  shigoto: "https://note.com/totteoki_uranai/n/ndc0a57bd85a9",  // テーマ別鑑定 仕事・金運編 500円
+  free: "https://note.com/totteoki_uranai/n/n76f6db678e62",     // 無料記事
+  item: ""     // 開運アイテムのアフィリエイトリンク（未設定の間は準備中表示）
 };
 (function() {
-  var bk = document.getElementById("btn-kantei");
-  if (SHOP.kantei) { bk.href = SHOP.kantei; bk.target = "_blank"; bk.rel = "noopener"; bk.textContent = "詳しい鑑定はこちら"; bk.classList.add("live"); }
+  document.getElementById("btn-renai").href = SHOP.renai;
+  document.getElementById("btn-shigoto").href = SHOP.shigoto;
+  document.getElementById("link-aisho").href = SHOP.renai;
+  document.getElementById("link-free").href = SHOP.free;
   var bi = document.getElementById("btn-item");
   if (SHOP.item) { bi.href = SHOP.item; bi.target = "_blank"; bi.rel = "noopener"; bi.textContent = "今月のおすすめ開運アイテム"; bi.classList.add("live"); }
 })();
@@ -601,7 +607,7 @@ document.getElementById("go-ai").addEventListener("click", function() {
   document.getElementById("ai-score").textContent = score + "点";
   document.getElementById("ai-text").textContent = AI_TEXT[tier];
   document.getElementById("toc-aisho").textContent = "お相手（運命数「" + LP[lp2][0] + "」）";
-  document.getElementById("toc-rec").textContent = "あなたへのおすすめ：お相手との結果が出ました。「相性の詳しい解説」から読むのがおすすめです。";
+  document.getElementById("toc-rec").textContent = "あなたへのおすすめ：お相手との結果が出ました。「テーマ別鑑定 恋愛編」から読むのがおすすめです。";
   document.getElementById("ai-result").style.display = "block";
   document.getElementById("ai-result").scrollIntoView({ behavior: "smooth" });
 });
