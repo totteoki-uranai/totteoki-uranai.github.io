@@ -248,7 +248,6 @@
     </div>
   </div>
 
-  <div class="adslot">広告スペース（設置予定）</div>
 
   <div class="card">
     <p class="lead">相性占い：お相手の生年月日を選んでください</p>
@@ -560,7 +559,7 @@ document.getElementById("go").addEventListener("click", function() {
       smCard.style.display = "block";
     } else {
       document.getElementById("sm-title").textContent = "姓名判断";
-      document.getElementById("sm-body").innerHTML = "<div>お名前の中に、まだ対応していない漢字がありました。姓名判断は準備中です。</div>";
+      document.getElementById("sm-body").innerHTML = "<div>お名前の中に、まだ読み取れない漢字がありました。姓名判断以外の結果はそのままご覧いただけます。</div>";
       smCard.style.display = "block";
     }
   } else {
